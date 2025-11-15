@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply antialiased;
+  }
+  
+  body {
+    background-color: #06263A; /* eter-support2 */
+    color: #FAF2E6; /* eter-textLight */
+    @apply font-body;
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn-cta {
+    background: linear-gradient(135deg, #D63A7C 0%, #F79AD3 100%);
+    box-shadow: 0 8px 30px rgba(214, 58, 124, 0.25);
+    @apply px-8 py-4 text-white font-semibold rounded-full transition-all duration-300 transform hover:scale-105;
+  }
+  
+  .btn-cta:hover {
+    box-shadow: 0 12px 40px rgba(214, 58, 124, 0.3);
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 border-2 border-eter-secondary text-eter-secondary font-semibold rounded-full transition-all duration-300;
+  }
+  
+  .btn-secondary:hover {
+    background: linear-gradient(to right, #D63A7C, #F79AD3);
+    color: white;
+    border-color: transparent;
+  }
+
+  .gradient-text {
+    background: linear-gradient(90deg, #D63A7C 0%, #F79AD3 50%, #2E6079 100%);
+    @apply bg-clip-text text-transparent;
+  }
+
+  .gradient-text-simple {
+    background: linear-gradient(to right, #D63A7C, #F79AD3);
+    @apply bg-clip-text text-transparent;
+  }
+
+  .card-glow {
+    background: linear-gradient(to bottom right, #06263A 0%, rgba(46, 96, 121, 0.2) 50%, #06263A 100%);
+    border: 1px solid rgba(214, 58, 124, 0.2);
+    box-shadow: 0 4px 20px rgba(46, 96, 121, 0.15);
+    @apply rounded-2xl p-6 transition-all duration-300;
+  }
+  
+  .card-glow:hover {
+    box-shadow: 0 8px 30px rgba(214, 58, 124, 0.25);
+  }
+}
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 16px rgba(214, 58, 124, 0.6);
+  }
+  
+  .text-shadow-glow-green {
+    text-shadow: 0 0 12px rgba(47, 87, 49, 0.4);
+  }
+
+  .sparkle {
+    animation: sparkle 3s ease-in-out infinite;
+  }
+
+  @keyframes sparkle {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+  }
+}
+
+

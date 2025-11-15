@@ -1,0 +1,2 @@
+# Logo placeholder
+# Por favor, coloca tu logo.png en esta carpeta (src/assets/logo.png)

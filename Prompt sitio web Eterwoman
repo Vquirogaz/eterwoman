@@ -1,0 +1,369 @@
+🎯 Prompt Maestro — ETERWOMAN (para Cursor / desarrolladores)
+Crea una landing page de una sola página (SPA) elegante, mística y galáctica para la marca Eterwoman.
+Stack: React + Vite, TailwindCSS, Framer Motion. Modo oscuro permanente.
+Requerimientos generales
+
+
+Diseño: minimalista, lujoso y místico (galaxia + cristales + glow).
+
+
+Tipos: combinación de curvas femeninas (para logos/títulos destacados) + sans clean para párrafos.
+
+
+Colores y tokens basados en imagen suministrada (paleta abajo).
+
+
+Animaciones: parallax suave, glow mágico, brillos (sparkles), slow fade y floating elements.
+
+
+Accesibilidad: contraste suficiente, texto legible y etiquetas ARIA en botones y modales.
+
+
+SEO básico: título, meta description, open graph con imagen hero y parámetros sociales.
+
+
+Responsivo: mobile-first, tablet y desktop con breaks en 640, 768, 1024, 1280px.
+
+
+
+Configuración técnica y archivos
+
+
+Proyecto: vite + react
+
+
+CSS: Tailwind + PostCSS (usar JIT)
+
+
+Animaciones: Framer Motion + react-intersection-observer (para triggers)
+
+
+Router: no obligatorio; usar React Router solo si se implementan rutas modales (Policies).
+
+
+Archivo de parámetros: /src/config.json (ejemplo abajo)
+
+
+Estructura sugerida
+src/
+ ├─ assets/
+ │   ├─ logo.png
+ │   ├─ hero-video.mp4
+ │   ├─ agents.mp4
+ │   ├─ marketing.mp4
+ │   └─ shapes.svg
+ ├─ components/
+ │   ├─ Navbar.jsx
+ │   ├─ Hero.jsx
+ │   ├─ SectionAbout.jsx
+ │   ├─ SectionServices.jsx
+ │   ├─ SectionCourses.jsx
+ │   ├─ SectionMemberships.jsx
+ │   ├─ SectionTestimonials.jsx
+ │   ├─ CTAFinal.jsx
+ │   ├─ Footer.jsx
+ │   ├─ PopupPolicies.jsx
+ │   └─ ScrollReveal.jsx
+ ├─ data/
+ │   └─ policies/
+ │       ├─ privacy.md
+ │       ├─ terms.md
+ │       └─ cookies.md
+ ├─ config.json
+ ├─ App.jsx
+ ├─ main.jsx
+ └─ styles/
+     └─ globals.css
+
+
+Paleta de colores (extraída de tu imagen)
+Usar como tokens/tailwind theme:
+{
+  "colors": {
+    "primario": "#C65CC7",     // Magenta / Rosa místico
+    "secundario": "#AD7AE7",   // Lila suave
+    "fondo-1": "#2A0E3A",      // Morado profundo
+    "fondo-2": "#1A0628",      // Morado oscuro
+    "acento-luz": "#F5CCE5",   // Rosado cristal (para overlays)
+    "sparkle": "#8FFEEF",      // Verde estrella suave (pequeños highlights)
+    "texto": "#FAF2E6"         // Marfil cálido
+  }
+}
+
+Tailwind theme extension (snippet)
+// tailwind.config.js (extensión)
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        eter: {
+          primary: '#C65CC7',
+          secondary: '#AD7AE7',
+          bg1: '#2A0E3A',
+          bg2: '#1A0628',
+          light: '#F5CCE5',
+          sparkle: '#8FFEEF',
+          text: '#FAF2E6'
+        }
+      },
+      fontFamily: {
+        heading: ['"Playfair Display"', 'serif'], // elegante + curvas femeninas
+        script: ['"Great Vibes"', 'cursive'],     // para acentos script
+        body: ['Poppins', 'sans-serif']           // cuerpo legible
+      },
+      boxShadow: {
+        'glow-lg': '0 8px 30px rgba(198,92,199,0.25)'
+      }
+    }
+  }
+}
+
+
+Recomendación de fuentes Google: Playfair Display (títulos elegantes) + Great Vibes (script para acentos) + Poppins (body). Estas entregan la sensación "curvas femeninas + elegante".
+
+
+config.json (completo, lista para usar)
+{
+  "site": {
+    "name": "Eterwoman",
+    "description": "Eterwoman ayuda a las mujeres a reconectar con su esencia para que puedan vivir con autenticidad, libertad y amor propio.",
+    "lang": "es-CL"
+  },
+  "colors": {
+    "primary": "#C65CC7",
+    "secondary": "#AD7AE7",
+    "background": "#1A0628",
+    "gradient": "linear-gradient(90deg,#C65CC7,#AD7AE7)"
+  },
+  "fonts": {
+    "heading": "Playfair Display",
+    "script": "Great Vibes",
+    "body": "Poppins"
+  },
+  "contact": {
+    "whatsapp_url": "https://wa.me/+56946329738?text=Hola,%20Quisiera%20hacer%20una%20Consulta",
+    "email": "info@eterwoman.cl",
+    "address": ""
+  },
+  "socials": {
+    "instagram": "https://instagram.com/eterwoman",
+    "facebook": "",
+    "linkedin": ""
+  },
+  "cta": {
+    "text": "Comienza a conocerte y transformarte",
+    "target": "whatsapp"
+  },
+  "agent": {
+    "name": "Eterwoman",
+    "description": "Transformación, meditación y comunidad"
+  }
+}
+
+
+Contenido / Copy (lista para usar en componentes)
+Hero
+
+
+Título grande (resaltado con gradient text):
+Eterwoman — Reconecta con tu Esencia
+con span gradient: Descubre tu poder interior
+
+
+Subtítulo:
+Meditaciones, cursos y comunidad para mujeres que desean vivir con libertad, amor propio y autenticidad.
+
+
+CTA principal (botón):
+Comienza a conocerte y transformarte → abre config.contact.whatsapp_url
+
+
+Microcopy video placeholder:
+Hero video: laptop + visuales cósmicos (8s, loop, sin sonido)
+
+
+Sobre mí (SectionAbout)
+
+
+H2: ¿Quién es Eterwoman?
+
+
+Texto: Soy [Tu nombre], guía y creadora de prácticas que conectan cuerpo, mente y alma. Combino sabiduría ancestral con prácticas conscientes para ayudarte a recuperar tu voz.
+
+
+Servicios (SectionServices)
+
+
+Cards:
+
+
+Meditaciones guiadas — "Rituales para calmar la mente y abrir el corazón."
+
+
+Cursos online — "Programas estructurados para la transformación interna."
+
+
+Membresías — "Comunidad, contenido exclusivo y acompañamiento mensual."
+
+
+Afirmaciones diarias — "Reprograma tu mente con mensajes de poder."
+
+
+
+
+Cursos / Membresías (SectionCourses)
+
+
+CTA dentro de cards: Unirme → modal/checkout / link a WhatsApp para consulta.
+
+
+Testimonios
+
+
+Header: Lo que dicen las mujeres
+
+
+Incluir 3–5 testimonios con foto pequeña, nombre y frase.
+
+
+CTA Final
+
+
+Texto grande: Deja que Eterwoman te acompañe en tu transformación.
+
+
+Botón: Habla con nosotras — Agenda tu sesión → WhatsApp.
+
+
+Footer
+
+
+Contacto: whatsapp +56946329738 / email / redes.
+
+
+Enlaces a políticas (modal popups).
+
+
+Copyright.
+
+
+
+Animaciones (Framer Motion patterns)
+
+
+Scroll reveal: initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: "easeOut" }}
+
+
+Hero gradient + text glow: animar backgroundPosition y un textShadow suave con animate={{ textShadow: '0 0 16px rgba(198,92,199,0.6)' }} en hover.
+
+
+Cards: whileHover={{ scale: 1.03, boxShadow: '0 12px 30px rgba(166,123,217,0.15)' }}
+
+
+Parallax shapes: usar useViewportScroll y motion.div con translateY vinculado a scroll (leve movimiento).
+
+
+Sparkles (brillitos): pequeños motion elements con opacity y scale animados en loop, ubicados como pseudo-ornamentos.
+
+
+Modal políticas: blur de fondo + modal que entra con scale: 0.95 -> 1 + opacity.
+
+
+
+Specs de assets / videos
+
+
+Hero video: hero-video.mp4 — 1920×1080, H.264, loop, sin sonido, 6–8s (optimizar a ~2–4MB).
+
+
+Agentes (chat): agents.mp4 — 1280×720, 4–6s, mostrar calendario llenándose / chat automático.
+
+
+Marketing b-roll: marketing.mp4 — 1920×1080, 8–10s, estilo B-roll de sesión.
+
+
+Imágenes: JPG/WEBP optimizadas con srcset responsive.
+
+
+Iconografía: línea fina, pequeños acentos glow.
+
+
+
+Accesibilidad y performance
+
+
+Uso de prefers-reduced-motion para reducir animaciones si el usuario lo solicita.
+
+
+Lazy-load de videos y uso de poster para hero.
+
+
+Schema.org: Organization y LocalBusiness (si procede).
+
+
+Meta tags OG y Twitter card.
+
+
+
+Comportamiento móvil
+
+
+Navbar compacta (hamburger) con CTA fijo (bottom sticky) — botón circular con icono/gradient para abrir WhatsApp.
+
+
+Hero con texto centrado y video oculto en móviles (mostrar poster o versión simple).
+
+
+
+Frases clave / microcopy para botones y enlaces
+
+
+Comienza a conocerte y transformarte (CTA principal)
+
+
+Escucha la meditación de prueba (audio/button)
+
+
+Únete a la comunidad (membresía)
+
+
+Preguntas frecuentes (FAQ)
+
+
+Habla con nosotras (WhatsApp)
+
+
+
+Ejemplo rápido de Hero.jsx (pseudo-código)
+import { motion } from 'framer-motion';
+import config from '../config.json';
+
+export default function Hero() {
+  return (
+    <section className="min-h-[80vh] flex items-center bg-gradient-to-b from-eter-bg1 to-eter-bg2 text-eter-text">
+      <div className="container mx-auto flex flex-col md:flex-row items-center">
+        <div className="flex-1">
+          <motion.h1 initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} transition={{duration:0.6}} className="text-4xl md:text-6xl font-heading">
+            Eterwoman — <span className="bg-clip-text text-transparent bg-gradient-to-r from-eter-primary to-eter-secondary">Reconecta con tu esencia</span>
+          </motion.h1>
+          <p className="mt-6 max-w-lg">Meditaciones, cursos y comunidad para mujeres que desean vivir con libertad, amor propio y autenticidad.</p>
+          <a href={config.contact.whatsapp_url} className="mt-8 inline-block btn-cta">Comienza a conocerte y transformarte</a>
+        </div>
+        <div className="flex-1">
+          <video loop muted autoPlay playsInline className="rounded-lg shadow-glow-lg">
+            <source src="/assets/hero-video.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
+
+
+
+
+
+

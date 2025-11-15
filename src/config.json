@@ -1,0 +1,43 @@
+{
+  "site": {
+    "name": "Eterwoman",
+    "description": "Eterwoman ayuda a las mujeres a reconectar con su esencia para que puedan vivir con autenticidad, libertad y amor propio.",
+    "lang": "es-CL"
+  },
+  "colors": {
+    "primary": "#2F5731",
+    "secondary": "#D63A7C",
+    "accent": "#F79AD3",
+    "support1": "#2E6079",
+    "support2": "#06263A",
+    "background": "#06263A",
+    "gradient": "linear-gradient(90deg, #D63A7C 0%, #F79AD3 50%, #2E6079 100%)",
+    "gradientButton": "linear-gradient(135deg, #D63A7C 0%, #F79AD3 100%)"
+  },
+  "fonts": {
+    "heading": "Playfair Display",
+    "script": "Great Vibes",
+    "body": "Poppins"
+  },
+  "contact": {
+    "whatsapp_url": "https://wa.me/+56936836899?text=Hola,%20Quisiera%20hacer%20una%20Consulta",
+    "email": "eterwoman@gmail.com",
+    "address": ""
+  },
+  "socials": {
+    "instagram": "https://instagram.com/eterwoman",
+    "tiktok": "https://tiktok.com/@eterwoman",
+    "facebook": "",
+    "linkedin": ""
+  },
+  "cta": {
+    "text": "Comienza a conocerte y transformarte",
+    "target": "whatsapp"
+  },
+  "agent": {
+    "name": "Eterwoman",
+    "description": "Transformación, meditación y comunidad"
+  }
+}
+
+
